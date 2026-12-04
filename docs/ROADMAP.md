@@ -50,9 +50,9 @@ Technical words are explained in the [glossary](GLOSSARY.md).
 | ID | Question | Status | Needed by |
 |---|---|---|---|
 | [D1](#d1-route-to-a-prototype) | How is the cyber-deck built, and around what main board? | Open | A prototype |
-| [D2](#d2-cellular-or-wi-fi-only) | Does the cyber-deck connect to mobile networks, or not? | Open | D1 |
-| [D3](#d3-sharing-prototypes) | Do prototypes stay with the maintainers, or reach other enthusiasts, and how? | Open | D1 |
-| [D4](#d4-lora-mesh-network) | Which LoRa mesh network does the device come with: Meshtastic, MeshCore or both? | Open | T6 |
+| [D2](#d2-cellular-or-wi-fi-only) | Does the cyber-deck connect to mobile networks, or not? | No | D1 |
+| [D3](#d3-sharing-prototypes) | Do prototypes stay with the maintainers, or reach other enthusiasts, and how? | Stay | D1 |
+| [D4](#d4-lora-mesh-network) | Which LoRa mesh network does the device come with: Meshtastic, MeshCore or both? | Both | T6 |
 | [D5](#d5-prototype-or-product) | Does the project stop at a prototype, or aim at a product it sells? | Decided 2026-11-24: a prototype first, then a product | D1, D3, T4, T5 |
 | [D6](#d6-operating-system-of-the-first-prototype) | What operating system does the cyber-deck run? | Decided 2026-11-24: a Linux distribution, for now | D1 |
 
@@ -77,7 +77,7 @@ Open; needed before a prototype is built.
 ### D2: cellular or Wi-Fi only
 
 Whether the cyber-deck also connects to mobile networks.
-Open; needed by D1.
+No. 
 Wi-Fi is decided either way ([CYBERDECK.md](CYBERDECK.md#what-is-decided)).
 
 - A **Wi-Fi-only device**, such as a tablet, needs no cellular module, no approval from mobile networks and no mobile-network patent licences.
@@ -87,7 +87,7 @@ Wi-Fi is decided either way ([CYBERDECK.md](CYBERDECK.md#what-is-decided)).
 ### D3: sharing prototypes
 
 Who gets the prototypes, and how.
-Open; needed by D1.
+Maintainers.
 
 Until the project moves from the prototype to a product (decision D5), it sells nothing.
 But whoever puts a device on the market carries the certification, patent and EU duties ([FEASIBILITY.md](FEASIBILITY.md#certification-patents-and-eu-rules)).
@@ -102,7 +102,7 @@ But whoever puts a device on the market carries the certification, patent and EU
 ### D4: LoRa mesh network
 
 Which mesh network the LoRa radio runs.
-Open; needed by T6.
+Both.
 
 - **Options** ([LORA.md](LORA.md#the-mesh-networks)):
   - **Meshtastic:** the largest network, under the GPL-3.0 licence; messages spread to every neighbour, which needs no planning but uses more airtime.
