@@ -46,7 +46,7 @@ Task T1 turns them into requirements; until then they are questions, not thresho
 | [Orange Pi 6](#orange-pi-6-and-6-plus) | CIX P1 (CD8180), Arm | 90 × 90 | M.2 card, optional | 20 V, 5 A, USB-C | ⚠ No board support found | Not found |
 | [Orange Pi 6 Plus](#orange-pi-6-and-6-plus) | CIX P1, Arm | 115 × 100 | M.2 card, optional | 20 V, 5 A, USB-C | ⚠ No board support found | Not found |
 | [LattePanda IOTA](#lattepanda-x86-boards) | Intel N150, x86 | 88 × 70 | M.2 card slot | 15 V USB-C, or 10–15 V | Not needed (unsourced) | Not found |
-| [LattePanda Mu](#lattepanda-x86-boards) | Intel N100 or i3-N305, x86 | 69.6 × 60, module | On the carrier board | Not stated | Not needed (unsourced) | Not found |
+| [LattePanda Mu](#lattepanda-x86-boards) | Intel N100 or i3-N305, x86 | 69.6 × 60, module | On the carrier board | 9–20 V, through the carrier board ([details](MU-CARRIERS.md#the-lattepanda-mu)) | Not needed (unsourced) | Not found |
 | [LattePanda 3 Delta](#lattepanda-x86-boards) | Intel N5105, x86 | 125 × 78 | Intel AX201, Wi-Fi 6 | 12 V, or 15 V USB-C | Not needed (unsourced) | Not found |
 | [LattePanda Sigma](#lattepanda-x86-boards) | Intel Core i5-1340P, x86 | 146 × 102 | M.2 card, in some versions | 12–20 V, or 20 V USB-C | Not needed (unsourced) | Not found |
 
