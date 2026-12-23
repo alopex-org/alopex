@@ -5,7 +5,7 @@ A LoRa radio is a core part of the device, decided on 2026-11-21 and kept for th
 Some of this research was done for a phone, and applies to the cyber-deck where the two are alike.
 It lets people send short messages with no mobile network or Wi-Fi: each device passes messages on to the next, forming a mesh network such as Meshtastic or MeshCore.
 This page covers the mesh networks, how a LoRa radio could be built into the device, and what it adds to certification.
-Which network to use is roadmap decision [D4](ROADMAP.md#d4-lora-mesh-network), and the radio is a requirement in task [T1](ROADMAP.md#t1-hardware-requirements).
+The device comes with Meshtastic, and its user can install MeshCore instead (roadmap decision [D4](ROADMAP.md#d4-lora-mesh-network)); and the radio is a requirement in task [T1](ROADMAP.md#t1-hardware-requirements).
 Technical words are explained in the [glossary](GLOSSARY.md).
 
 **How to read it:**
@@ -20,7 +20,7 @@ Technical words are explained in the [glossary](GLOSSARY.md).
 - **LoRa is a long-range, low-power radio in bands that need no licence,** 868 MHz in Europe and 915 MHz in North America.
   It carries short messages over kilometres, slowly: a few hundred bits to a few kilobits per second (unsourced).
 - **Three mesh networks run on the same LoRa chips:** Meshtastic, MeshCore and Reticulum.
-  They can't talk to each other, so the device either picks one or lets the user switch.
+  They can't talk to each other, so the device comes with Meshtastic and lets the user switch to MeshCore (decision D4).
 - **No phone was found with a LoRa radio built into its own circuit board.**
   The phones and handhelds sold with LoRa so far attach a separate radio that talks to the phone over Bluetooth.
   A device with the radio built in would be new, and a reason to choose it.
@@ -166,7 +166,6 @@ Sources: [ETSI EN 300 220-2 V3.3.1][etsi-300220], [FCC section 15.247][fcc-15247
 
 ## Open questions
 
-- Which network to ship by default, or whether to ship both (decision D4).
 - Whether the companion apps work over a cable as well as Bluetooth (check C11).
 - Which of the certified LoRa modules fits the device, once its main board is chosen (decision D1).
 - How the mesh networks' signals meet the United States' rules ([Certification and band rules](#certification-and-band-rules)).

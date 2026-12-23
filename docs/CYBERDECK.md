@@ -41,7 +41,7 @@ Decided at the founding meeting on 2026-11-24 ([DESIGN.md](DESIGN.md#a-cyber-dec
   A portable cyber-deck its owner can open, repair and change: parts that can be replaced, and a design that doesn't stop the owner working on it.
   What exactly that requires is task T1.
 - **LoRa and Wi-Fi.**
-  The LoRa mesh radio was decided on 2026-11-21 ([LORA.md](LORA.md)); which network it runs is decision D4.
+  The LoRa mesh radio was decided on 2026-11-21 ([LORA.md](LORA.md)); it comes with Meshtastic, and its user can install MeshCore instead (decision D4, 2026-12-23).
 - **Hardware kill switches.**
   Physical switches that turn a part off so that software can't turn it back on.
   Which parts they turn off is task T1; whether a radio's disable pin is enough, or its power has to be cut, is check C16.
@@ -66,7 +66,6 @@ Task T1 drafts the requirements, and the maintainers decide through the roadmap 
 | Its exact size, its screen, and how it is typed on and controlled | Task T1 |
 | How it is built, and around what main board | Decision [D1](ROADMAP.md#d1-route-to-a-prototype) |
 | Its other radios, such as Bluetooth and satellite positioning | Task T1 |
-| Which mesh network its LoRa radio runs | Decision [D4](ROADMAP.md#d4-lora-mesh-network) |
 | Its power: battery, charging and battery life | Task T1 |
 | Which parts the kill switches turn off, and other privacy and security questions, such as secure boot | Task T1 |
 | Its case | Task T1 |

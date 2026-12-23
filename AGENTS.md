@@ -12,7 +12,7 @@ Never copy anything from them into a commit, pull request or issue.
 Alopex, the hardware project in this repository (`alopex`), works toward a cyber-deck: a portable computer of its own.
 The cyber-deck was confirmed at the founding meeting on 2026-11-24; its aims, with the decisions taken since:
 - primary purpose: a user-serviceable, portable cyber-deck, which its owner can open, repair and change;
-- LoRa (a built-in mesh radio, decided 2026-11-21; which network is decision D4) and Wi-Fi;
+- LoRa (a built-in mesh radio, decided 2026-11-21; it comes with Meshtastic, and its user can install MeshCore instead, decision D4) and Wi-Fi;
 - no mobile networks (decision D2, decided 2026-12-23);
 - hardware kill switches (which parts they turn off is open, task T1);
 - pocket-sized if possible;
