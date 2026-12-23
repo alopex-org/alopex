@@ -13,6 +13,7 @@ Alopex, the hardware project in this repository (`alopex`), works toward a cyber
 The cyber-deck was confirmed at the founding meeting on 2026-11-24, with these aims:
 - primary purpose: a user-serviceable, portable cyber-deck, which its owner can open, repair and change;
 - LoRa (a built-in mesh radio, decided 2026-11-21; which network is decision D4) and Wi-Fi;
+- hardware kill switches (which parts they turn off is open, task T1);
 - pocket-sized if possible;
 - a Linux distribution for now (which one is FoxieOS's decision D10).
 

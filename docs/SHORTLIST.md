@@ -2,7 +2,7 @@
 
 **Status: research.**
 On 2026-11-24 the maintainer named the boards most in view for the cyber-deck's main board, for now: the Raspberry Pi 5, the Orange Pi 5 and 6, the Raspberry Pi Zero 2 W, and LattePanda's x86 boards.
-This page sets out what each one offers against what is decided for the cyber-deck: user-serviceable and portable, with LoRa and Wi-Fi, pocket-sized if possible, and running a Linux distribution for now ([CYBERDECK.md](CYBERDECK.md#what-is-decided)).
+This page sets out what each one offers against what is decided for the cyber-deck: user-serviceable and portable, with LoRa, Wi-Fi and hardware kill switches, pocket-sized if possible, and running a Linux distribution for now ([CYBERDECK.md](CYBERDECK.md#what-is-decided)).
 It is a shortlist, not a choice: the main board is roadmap decision [D1](ROADMAP.md#d1-route-to-a-prototype), still open, and task [T1](ROADMAP.md#t1-hardware-requirements)'s requirements may add boards or rule some out.
 Technical words are explained in the [glossary](GLOSSARY.md).
 

@@ -9,7 +9,7 @@ Technical words are explained in the [glossary](GLOSSARY.md).
 - **Done:** task T0, the research and this repository, on 2026-11-20.
 - **Decided, and confirmed at the founding meeting on 2026-11-24:** the project is separate from FoxieOS, and lives in the `alopex-org` GitHub organization ([DESIGN.md](DESIGN.md#key-decisions)).
   The device has a built-in LoRa mesh radio ([LORA.md](LORA.md)).
-- **Decided at the founding meeting, 2026-11-24:** the device is a cyber-deck whose primary purpose is to be user-serviceable and portable, with LoRa and Wi-Fi, pocket-sized if possible, and running a Linux distribution for now ([CYBERDECK.md](CYBERDECK.md#what-is-decided)).
+- **Decided at the founding meeting, 2026-11-24:** the device is a cyber-deck whose primary purpose is to be user-serviceable and portable, with LoRa, Wi-Fi and hardware kill switches, pocket-sized if possible, and running a Linux distribution for now ([CYBERDECK.md](CYBERDECK.md#what-is-decided)).
   Its main board, screen and controls, power, case and other radios are open.
 - **Founding meeting, 2026-11-24:** the members chose the maintainer and confirmed the project's foundations ([governance](https://github.com/alopex-org/.github/blob/main/GOVERNANCE.md#the-founding-meeting)).
   The meeting also took decision D5: a prototype first, then a product.
@@ -152,7 +152,7 @@ The list of what the cyber-deck must offer.
 **Code.** Can start now.
 
 - Write `docs/REQUIREMENTS.md` as a draft for the maintainers: what the cyber-deck must have, each requirement with its reason and source.
-  Start from what is decided ([CYBERDECK.md](CYBERDECK.md#what-is-decided)): user-serviceable as the primary purpose, LoRa and Wi-Fi, pocket-sized if possible, a Linux distribution for now.
+  Start from what is decided ([CYBERDECK.md](CYBERDECK.md#what-is-decided)): user-serviceable as the primary purpose, LoRa, Wi-Fi and hardware kill switches, pocket-sized if possible, a Linux distribution for now.
   Where the members disagree, list the options instead of choosing one.
 - Cover at least the questions in [CYBERDECK.md](CYBERDECK.md#what-is-undecided):
   - what user-serviceable means in practice: which parts the owner can open up and replace (battery, screen, keyboard, radios, storage), with which tools, and whether spare parts and repair guides are published;
@@ -162,7 +162,8 @@ The list of what the cyber-deck must offer.
   - how the LoRa radio and Wi-Fi are built in, and for which bands ([LORA.md](LORA.md));
   - its other radios: mobile networks, Bluetooth, satellite positioning;
   - its power: battery, charging and battery life;
-  - privacy and security, such as hardware switches and secure boot; if it has secure boot, who holds the key ([DESIGN.md](DESIGN.md#each-party-keeps-its-own-keys));
+  - which parts the hardware kill switches turn off;
+  - other privacy and security questions, such as secure boot; if it has secure boot, who holds the key ([DESIGN.md](DESIGN.md#each-party-keeps-its-own-keys));
   - how the case is made.
 - The earlier research can help: GrapheneOS's published device requirements (check C1), and the parts worked out in [HANDHELD.md](HANDHELD.md) and [LORA.md](LORA.md).
 - Note which of the conditions in FoxieOS's decision D9 each requirement meets.

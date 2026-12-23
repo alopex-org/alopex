@@ -3,8 +3,8 @@
 Alopex is the hardware project of the Alopex student organization, in the `alopex` repository.
 It works toward a cyber-deck: a portable computer of the project's own ([docs/CYBERDECK.md](docs/CYBERDECK.md)).
 Its primary purpose is to be **user-serviceable**: its owner can open it, repair it and replace its parts.
-It has LoRa, for messaging without a mobile network ([docs/LORA.md](docs/LORA.md)), and Wi-Fi; it is meant to be pocket-sized if possible, and runs a Linux distribution for now.
-Its main board, screen and controls, power, case and other radios are undecided.
+It has LoRa, for messaging without a mobile network ([docs/LORA.md](docs/LORA.md)), Wi-Fi, and hardware kill switches; it is meant to be pocket-sized if possible, and runs a Linux distribution for now.
+Its main board, screen and controls, power, case and other radios are undecided, and so is which parts the switches turn off.
 The members confirmed the move to a cyber-deck at their founding meeting on 2026-11-24; the project started out researching a phone for an operating system based on Android, and that research stays as background.
 The meeting also decided that the project builds a prototype first, then a product it sells (roadmap decision D5).
 

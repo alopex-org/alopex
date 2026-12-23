@@ -6,7 +6,7 @@ The project builds a prototype first, then a product ([DESIGN.md](DESIGN.md#prot
 The plan that follows from it is in [ROADMAP.md](ROADMAP.md) and [DESIGN.md](DESIGN.md).
 Technical words are explained in the [glossary](GLOSSARY.md).
 
-**Since 2026-11-24** the project works toward a cyber-deck, confirmed at the founding meeting: user-serviceable, with LoRa and Wi-Fi, pocket-sized if possible, and running a Linux distribution for now; its main board and other parts are undecided ([CYBERDECK.md](CYBERDECK.md)).
+**Since 2026-11-24** the project works toward a cyber-deck, confirmed at the founding meeting: user-serviceable, with LoRa, Wi-Fi and hardware kill switches, pocket-sized if possible, and running a Linux distribution for now; its main board and other parts are undecided ([CYBERDECK.md](CYBERDECK.md)).
 This research was done for a phone; it applies to the cyber-deck wherever the cyber-deck would share a part, a route or a rule with a phone.
 
 **How to read it:**
