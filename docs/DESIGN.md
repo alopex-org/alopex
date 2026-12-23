@@ -204,7 +204,7 @@ Proposed (task T1 writes it into the requirements); it applies if the device has
 
 ## Related repositories
 
-- [foxieos](https://github.com/alopex-org/foxieos): FoxieOS, the operating-system project for the cyber-deck; what it is built on is undecided.
+- [foxieos](https://github.com/alopex-org/foxieos): FoxieOS, the operating-system project for the cyber-deck, built on a Linux distribution for now; which distribution is undecided.
   FoxieOS depends on this project for a device of its own, and only in that direction: this project doesn't depend on FoxieOS, and FoxieOS adapts to its choices.
   Its roadmap decision [D9](https://github.com/alopex-org/foxieos/blob/main/docs/ROADMAP.md#d9-devices-from-the-hardware-project) decides whether it would support a device from this project.
   The conditions it weighs there are FoxieOS's own, not requirements on this project.

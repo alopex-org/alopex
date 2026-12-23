@@ -4,7 +4,8 @@
 This page describes a first prototype proposed on 2026-11-23: a rugged handheld built around a Raspberry Pi, for private messaging with and without a network.
 Since then, the founding meeting confirmed that the project works toward a user-serviceable cyber-deck with LoRa and Wi-Fi, pocket-sized if possible, running a Linux distribution for now ([CYBERDECK.md](CYBERDECK.md)); this handheld, larger than pocket-sized, is one option to learn from, not a plan.
 Nothing on it is decided.
-The maintainers weigh it in roadmap decisions [D1](ROADMAP.md#d1-route-to-a-prototype) (route to a prototype), [D2](ROADMAP.md#d2-cellular-or-wi-fi-only) (cellular or Wi-Fi only) and [D6](ROADMAP.md#d6-operating-system-of-the-first-prototype) (operating system of the first prototype).
+The maintainers weigh it in roadmap decisions [D1](ROADMAP.md#d1-route-to-a-prototype) (route to a prototype) and [D2](ROADMAP.md#d2-cellular-or-wi-fi-only) (cellular or Wi-Fi only).
+Decision [D6](ROADMAP.md#d6-operating-system-of-the-first-prototype) (operating system of the first prototype) was still open when this was written; the founding meeting has since chosen a Linux distribution, for now.
 Technical words are explained in the [glossary](GLOSSARY.md).
 
 **How to read it:**
@@ -19,9 +20,8 @@ Technical words are explained in the [glossary](GLOSSARY.md).
 - **The device:** a Raspberry Pi in a screw-together case, with a LoRa radio and an external antenna, a removable USB Wi-Fi adapter, a satellite positioning (GNSS) receiver, hardware switches and a battery that can be swapped while it runs.
 - **What it is for:** encrypted messages over the internet through Tor, and without any network over a LoRa mesh, with position sharing.
 - **It fits the plan's cheapest route:** a development board in a case of the project's own, Wi-Fi only, with no cellular module and no mobile-network patent licences (decisions D1 and D2).
-- **Two parts of it differ from the rest of the plan:**
-  - it runs a plain Linux system, not Android, which this project was set up for (decision D6);
-  - it wires the LoRa chip straight to the Pi, where the plan proposes a small separate processor for the radio ([LORA.md](LORA.md#integrating-the-radio)).
+- **It runs a plain Linux system,** which fits decision D6.
+- **One part of it differs from the rest of the plan:** it wires the LoRa chip straight to the Pi, where the plan proposes a small separate processor for the radio ([LORA.md](LORA.md#integrating-the-radio)).
 - **The proposal's own software for LoRa encryption isn't needed:** Meshtastic already encrypts messages, and a home-made scheme would add risk.
 - **The price is size, apps and discipline:** the device is thick and heavy, mainstream apps don't run on it, and it protects its user only if they use it carefully.
 
@@ -40,10 +40,10 @@ Technical words are explained in the [glossary](GLOSSARY.md).
 ## How it fits the plan
 
 - **Decision D1 (route to a prototype):** the handheld is the option "a development board in a case of the project's own".
-- **Decision D2 (cellular or Wi-Fi only):** it is Wi-Fi only, the cheaper first prototype the roadmap recommends.
-- **Decision D4 (LoRa mesh network):** it uses Meshtastic, the network the roadmap recommends as the default.
-- **Task T1 (hardware requirements):** its switches and swappable battery are requirements T1 already lists, extended to Wi-Fi and GNSS.
-- **Decision D6 (operating system of the first prototype):** new with this proposal, because the project was set up to build hardware for an operating system based on Android.
+- **Decision D2 (cellular or Wi-Fi only):** it is Wi-Fi only, the cheaper kind; the decision is open, and the roadmap recommends taking it on what task T1's requirements ask for.
+- **Decision D4 (LoRa mesh network):** it uses Meshtastic, the network the roadmap recommends as the default, with MeshCore as the other choice.
+- **Task T1 (hardware requirements):** its switches and swappable battery are one answer to questions T1 asks, about hardware switches and about which parts the owner can replace.
+- **Decision D6 (operating system of the first prototype):** raised by this proposal, because the project was set up to build hardware for an operating system based on Android; decided on 2026-11-24 as a Linux distribution, for now.
 - **Task T7 (handheld test build):** new with this proposal, to build one on the bench before anything is decided.
 
 ## Parts
@@ -101,7 +101,7 @@ Switches on the edge of the case cut the power to the USB Wi-Fi adapter, the LoR
   A part whose power is cut can still be powered, partly, through the wires that carry its data, so cutting only the 3.3 V or 5 V line may not switch it off fully (unsourced; check C14).
 - **Let the operating system see each switch,** so software doesn't keep using a part that is switched off (unsourced).
 - **Never cut the LoRa radio's antenna instead of its power,** which can damage the radio (unsourced).
-- Task T1 lists the switches as a requirement; the handheld adds Wi-Fi and GNSS to that list.
+- Task T1 asks about hardware switches; these four are the handheld's answer.
 
 ### Battery
 
@@ -115,15 +115,15 @@ Switches on the edge of the case cut the power to the USB Wi-Fi adapter, the LoR
 ## Operating system
 
 The proposal runs a small Linux system built for privacy, not Android.
-Which one the first prototype runs is decision [D6](ROADMAP.md#d6-operating-system-of-the-first-prototype).
+Decision [D6](ROADMAP.md#d6-operating-system-of-the-first-prototype) has since chosen a Linux distribution, for now; which one is FoxieOS's own decision.
 
-- **The project was set up to build hardware for an operating system based on Android,** and doesn't plan operating-system work of its own ([ROADMAP.md](ROADMAP.md#not-planned)).
-  A Linux system for the handheld would be the project's own software to keep updated.
+- **The project doesn't plan operating-system work of its own** ([ROADMAP.md](ROADMAP.md#not-planned)).
+  A Linux system made only for the handheld would be the project's own software to keep updated.
 - **Android on a Pi 5:** a community build of Android 17 exists, but its security rules (SELinux) are off, it doesn't support encrypting user data, and it may not be used commercially ([BOARDS.md](BOARDS.md#raspberry-pi-5-and-compute-module-5)).
   So it can't give the proposal's encrypted storage yet.
 - **Alpine Linux** calls itself a security-oriented, lightweight distribution, and publishes images for the Pi 3 to the Pi 5.
 - **Buildroot** builds a small embedded Linux system from source, including the kernel and the bootloader.
-- FoxieOS can't use a Linux handheld; whether it supports a device from this project is its own decision D9 ([DESIGN.md](DESIGN.md#related-repositories)).
+- FoxieOS is now built on a Linux distribution too, for now; whether it supports a device from this project is its own decision D9 ([DESIGN.md](DESIGN.md#related-repositories)).
 
 Sources: [Alpine Linux][alpine-about], [Alpine downloads][alpine-downloads], [Buildroot][buildroot].
 
@@ -158,7 +158,7 @@ Sources: [cryptsetup][cryptsetup], [Android encryption][aosp-encryption], [Andro
 
 ## Open questions
 
-- Which operating system the first prototype runs (decision D6).
+- Which Linux distribution it would run; decision D6 settled only that it is one, for now.
 - Whether the Pi 5 or a CM5 on the project's own carrier board, and how long the battery lasts (check C13).
 - Whether cutting power alone switches a part off fully, and whether `meshtasticd` can use a GPS receiver (check C14).
 - Whether handing a handheld to someone outside the maintainers makes the project a manufacturer (check C12).
