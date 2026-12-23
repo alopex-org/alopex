@@ -54,6 +54,7 @@ Decided since, on 2026-12-23:
 
 - **No mobile networks.**
   It connects through Wi-Fi and LoRa only, with no cellular module (decision [D2](ROADMAP.md#d2-cellular-or-wi-fi-only)).
+- **Prototypes stay with the maintainers,** who build and keep them (decision [D3](ROADMAP.md#d3-sharing-prototypes)).
 
 ## What is undecided
 
@@ -70,7 +71,6 @@ Task T1 drafts the requirements, and the maintainers decide through the roadmap 
 | Which parts the kill switches turn off, and other privacy and security questions, such as secure boot | Task T1 |
 | Its case | Task T1 |
 | Which Linux distribution it runs | [FoxieOS](https://github.com/alopex-org/foxieos), with decision [D6](ROADMAP.md#d6-operating-system-of-the-first-prototype) here |
-| Who gets the prototypes | Decision [D3](ROADMAP.md#d3-sharing-prototypes) |
 | How and when a product follows the prototype | Open; decision [D5](ROADMAP.md#d5-prototype-or-product) puts it after the prototype |
 
 ## Earlier work that bears on it

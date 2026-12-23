@@ -32,7 +32,7 @@ The project does **not**:
 
 - follow the plan of FoxieOS, the operating-system project ([Related repositories](#related-repositories));
 - design a device from the chip up together with a chip maker;
-- take on a manufacturer's legal duties before it moves from the prototype to a product (decision D5); how prototypes are shared is roadmap decision D3.
+- take on a manufacturer's legal duties before it moves from the prototype to a product (decision D5); prototypes stay with the maintainers (roadmap decision D3).
 
 ## How a device comes about
 
