@@ -8,7 +8,7 @@ Technical words are explained in the [glossary](GLOSSARY.md).
 
 **How to use it:**
 
-- All links were checked on 2026-11-25.
+- All links were checked on 2026-11-25, and the CM5 datasheet's again on 2026-12-23.
 - Download the files to your own computer; don't commit them to this repository ([Licences](#licences)).
   A folder named `reference/` at the top of your clone is ignored by git, so files kept there can't be committed by mistake.
 - Makers publish new revisions; the revision is in the file name (`-DS-8-` is revision 8).
@@ -28,7 +28,7 @@ Most files come from Raspberry Pi's product information portal; its [CM5 page][p
 
 ### Datasheets and guides
 
-- [CM5 datasheet][cm5-ds] (revision 8): pins, power, size, connectors, antenna and the pins that switch off Wi-Fi and Bluetooth.
+- [CM5 datasheet][cm5-ds] (revision 9): pins, power, size, connectors, antenna and the pins that switch off Wi-Fi and Bluetooth.
 - [CM5 IO Board datasheet][cm5io-ds] (revision 3): Raspberry Pi's own carrier, with its schematics.
 - [CM5 forward guidance][cm5-fwd] (revision 7): what changed from the Compute Module 4, and what a carrier has to allow for.
 - [RP1 peripherals][rp1]: the chip behind the CM5's GPIO, UART, SPI and I²C pins.
@@ -74,7 +74,7 @@ From: [approvals][pip-cm5-approvals], [change notices][pip-cm5-pcn].
 ### Open CM5 carriers
 
 - [Argo][argo] (CERN-OHL-S-2.0): a battery-powered carrier, with a charger and a converter to 5 V.
-- [CM5 MINIMA REV2][minima2] and [REV1][minima1] (CERN-OHL-S-2.0): carriers the size of the module; REV1 has a LoRa module.
+- [CM5 MINIMA REV2][minima2] and [REV1][minima1] (CERN-OHL-S-2.0): small carriers, a little larger than the module; REV1 has a LoRa module.
 - [HackberryPi CM5][hackberry] (MIT): the main board of a hand-held, with its battery circuit.
 
 ## LattePanda Mu
@@ -133,7 +133,7 @@ Sources: [edge-connector design guide][lp-edge] for the socket rules and parts.
 ### Open Mu carriers
 
 - [MOKA][moka] (CERN-OHL-S-2.0): a community carrier.
-- [Mu_Cyberdeck][mu-cyberdeck] (GPL-3.0): the carrier of a battery-powered cyber-deck.
+- [Mu_Cyberdeck][mu-cyberdeck] (GPL-3.0): the carrier of a cyber-deck that runs from a separate power bank.
 
 ## Licences
 
@@ -155,7 +155,7 @@ The files keep their makers' terms, which is why they stay out of this repositor
 [cm5-cb]: https://pip-assets.raspberrypi.com/categories/1102-approvals/documents/RP-007524-CF-1-rpi-cm5%20Electrical%20Safety%20CB%20Certificate.pdf
 [cm5-devkit]: https://pip-assets.raspberrypi.com/categories/944-raspberry-pi-compute-module-5/documents/RP-008185-DS-6-dev-kit-product-brief.pdf
 [cm5-doc]: https://pip-assets.raspberrypi.com/categories/1102-approvals/documents/RP-007496-CF-2-rpi-cm5%20EU%20Declaration%20of%20Conformity%20%28DoC%29.pdf
-[cm5-ds]: https://pip-assets.raspberrypi.com/categories/944-raspberry-pi-compute-module-5/documents/RP-008180-DS-8-cm5-datasheet.pdf
+[cm5-ds]: https://pip-assets.raspberrypi.com/categories/944-raspberry-pi-compute-module-5/documents/RP-008180-DS-9-cm5-datasheet.pdf
 [cm5-fcc]: https://pip-assets.raspberrypi.com/categories/1102-approvals/documents/RP-007497-CF-1-rpi-cm5%20FCC%20sDoC.pdf
 [cm5-fwd]: https://pip-assets.raspberrypi.com/categories/945-forward-guidance/documents/RP-005110-WP-7-CM5%20Forward%20Guidance.pdf
 [cm5-pcn47]: https://pip-assets.raspberrypi.com/categories/1323-pcn/documents/RP-009749-PC-6-PCN%2047_%20CM5%20Alternative%20sources%20of%20RAM.pdf
