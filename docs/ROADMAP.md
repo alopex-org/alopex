@@ -14,7 +14,7 @@ Technical words are explained in the [glossary](GLOSSARY.md).
 - **Founding meeting, 2026-11-24:** the members chose the maintainer and confirmed the project's foundations ([governance](https://github.com/alopex-org/.github/blob/main/GOVERNANCE.md#the-founding-meeting)).
   The meeting also took decision D5: a prototype first, then a product.
 - **Maintainers, 2026-11-26:** the maintainer chosen at the meeting appointed two more, @evansyrsiris and @Leandros64, as the meeting foresaw ([governance](https://github.com/alopex-org/.github/blob/main/GOVERNANCE.md#maintainers)).
-- **Decided 2026-12-23:** the cyber-deck doesn't connect to mobile networks (decision D2).
+- **Decided 2026-12-23:** the cyber-deck doesn't connect to mobile networks (decision D2), and its prototypes stay with the maintainers (decision D3).
 - **Shortlist, 2026-11-24:** the boards most in view for the main board, for now: the Raspberry Pi 5, the Orange Pi 5 and 6, the Raspberry Pi Zero 2 W, and LattePanda's x86 boards ([SHORTLIST.md](SHORTLIST.md)).
   None is chosen; the main board is decision D1.
 - **Earlier proposal:** a Raspberry Pi handheld as the first prototype ([HANDHELD.md](HANDHELD.md)); it is now one option for the cyber-deck, not a plan.
@@ -43,7 +43,7 @@ Technical words are explained in the [glossary](GLOSSARY.md).
 
 1. **Requirements:** what the cyber-deck is for and what it must have (T1).
 2. **Bench work:** trying candidate hardware on development boards (T2), and the LoRa radio (T6).
-3. **A prototype:** decisions D1–D3, taken on what the first two phases show, then a prototype built in small numbers.
+3. **A prototype:** decision D1, taken on what the first two phases show, then a prototype built in small numbers.
    A product follows once the prototype proves the design (decision D5).
 
 ## Decisions
@@ -52,7 +52,7 @@ Technical words are explained in the [glossary](GLOSSARY.md).
 |---|---|---|---|
 | [D1](#d1-route-to-a-prototype) | How is the cyber-deck built, and around what main board? | Open | A prototype |
 | [D2](#d2-cellular-or-wi-fi-only) | Does the cyber-deck connect to mobile networks, or not? | Decided 2026-12-23: no, Wi-Fi only | D1 |
-| [D3](#d3-sharing-prototypes) | Do prototypes stay with the maintainers, or reach other enthusiasts, and how? | Open | D1 |
+| [D3](#d3-sharing-prototypes) | Do prototypes stay with the maintainers, or reach other enthusiasts, and how? | Decided 2026-12-23: they stay with the maintainers | D1 |
 | [D4](#d4-lora-mesh-network) | Which LoRa mesh network does the device come with: Meshtastic, MeshCore or both? | Open | T6 |
 | [D5](#d5-prototype-or-product) | Does the project stop at a prototype, or aim at a product it sells? | Decided 2026-11-24: a prototype first, then a product | D1, D3, T4, T5 |
 | [D6](#d6-operating-system-of-the-first-prototype) | What operating system does the cyber-deck run? | Decided 2026-11-24: a Linux distribution, for now | D1 |
@@ -91,17 +91,17 @@ This keeps the cellular module, the mobile networks' approval and their patent l
 ### D3: sharing prototypes
 
 Who gets the prototypes, and how.
-Open; needed by D1.
+**Decided 2026-12-23: prototypes stay with the maintainers, who build and keep them.**
 
 Until the project moves from the prototype to a product (decision D5), it sells nothing.
 But whoever puts a device on the market carries the certification, patent and EU duties ([FEASIBILITY.md](FEASIBILITY.md#certification-patents-and-eu-rules)).
-⚠ Whether handing a prototype to someone counts as putting it on the market is not confirmed (check C12).
+⚠ Whether handing a prototype to someone counts as putting it on the market is not confirmed; check C12 comes before anyone changes this decision.
+Whether the design files are published wasn't part of the decision.
 
-- **Options:**
+- **Options weighed:**
   - prototypes stay with the maintainers, who build and keep them;
   - the design files are published, and other enthusiasts build their own;
   - the project builds a few extra devices and hands them to other enthusiasts.
-- **Recommendation:** the first two together, and the third only if check C12 shows it brings no manufacturer's duties.
 
 ### D4: LoRa mesh network
 
@@ -252,11 +252,11 @@ The longest chains of work, where each step waits for the one before:
 
 - T1 → C9 and C15 → T2;
 - at the same time, T1 → D4 → T6;
-- if the maintainers want it, T1 → C13 and C14 → T7;
-- check C12 → D3.
+- if the maintainers want it, T1 → C13 and C14 → T7.
 
-They come together in D3 and D4, and then D1.
-Decisions D2, D5 and D6, which D1 also needed, are taken.
+They come together in D4, and then D1.
+Check C12 comes before any prototype leaves the maintainers' hands.
+Decisions D2, D3, D5 and D6, which D1 also needed, are taken.
 
 ## Not planned
 
@@ -303,7 +303,7 @@ Do it before the task that relies on it (shown by →), then update the docs tha
     And read the current ETSI EN 300 220 for the 868 MHz sub-band edges, power and duty-cycle limits, and FCC Part 15 for 915 MHz.
 11. **C11, mesh apps and licences** (→ D4, T6).
     Whether the Meshtastic and MeshCore Android apps connect over a USB cable as well as Bluetooth, the licences of the MeshCore apps, whether MeshCore has closed parts, and the exact terms of the Reticulum licence.
-12. **C12, prototypes and the market rules** (→ D3, D5).
+12. **C12, prototypes and the market rules** (→ any change to D3).
     Whether building prototypes for the maintainers' own use, publishing the design files, or handing devices to other enthusiasts for free or at cost counts as putting them on the EU market under the Radio Equipment Directive, the ecodesign and battery rules and the Cyber Resilience Act.
     Start from the European Commission's Blue Guide on EU product rules, and confirm the result with a lawyer before any device leaves the maintainers' hands.
 13. **C13, handheld power** (→ T7).

@@ -22,6 +22,7 @@ Everything else about it is undecided: its main board, screen and controls, powe
 Don't write any of these as decided, or assume one from earlier documents or drafts; list options instead.
 The project started out researching a phone for an Android-based operating system, and that research stays as background.
 The project builds a prototype first, then a product it sells (roadmap decision D5, decided 2026-11-24); how and when the product comes, and with whom, are open, so don't write them as decided.
+Prototypes stay with the maintainers (decision D3, decided 2026-12-23).
 It is separate from the FoxieOS operating system and doesn't follow its plan.
 The student organization is also called Alopex, so write "the Alopex student organization" when you mean it.
 It is in the research phase: no hardware is designed, bought or ordered, and the repository holds documents only.
