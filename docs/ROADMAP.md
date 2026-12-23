@@ -109,7 +109,7 @@ Open; needed by T6.
   - **MeshCore:** under the MIT licence; messages travel through fixed repeaters, which works better at scale where repeaters exist.
   - **Both:** hardware that runs either network's software, with one as the default and the other installable by the user.
   - **Reticulum:** the most general, but its licence keeps it out of Debian and F-Droid.
-- **Recommendation:** both, with Meshtastic as the default because more people use it, if check C10 confirms that one LoRa design runs both.
+- **Recommendation:** both, with Meshtastic as the default because more people use it, and check C10 confirmed that one LoRa design runs either.
 
 ### D5: prototype or product
 
@@ -214,10 +214,11 @@ On hold until after the prototype: having an ODM build a phone is a route to a p
 ### T6: LoRa bench work
 
 Trying the LoRa radio design on the bench.
-**Hands-on.** Needs task T1, decision D4 and checks C10 and C11, and the maintainers to buy a LoRa development board.
+**Hands-on.** Needs task T1, decision D4 and check C11, and the maintainers to buy a LoRa development board.
 Can run alongside task T2.
 
 - Connect a small board with an SX1262 LoRa chip, such as an nRF52840 or ESP32-S3 board that Meshtastic and MeshCore support, to the task T2 board by UART or USB.
+- Set MeshCore's duty-cycle limit to 10% before sending in Europe; it starts at 50% ([LORA.md](LORA.md#boards-that-run-either-network)).
 - Install Meshtastic and MeshCore on it in turn, and send messages to another device from the task T2 board, through each network's app, over the cable.
 - Measure how much current the LoRa board draws while passing on messages with the main board asleep.
 - Record the work in `docs/bench/lora.md`.
@@ -293,8 +294,9 @@ Do it before the task that relies on it (shown by →), then update the docs tha
    - whether BeaglePlay's AM625 chip is a GP or an HS-FS version, and how TI provides its key-writing tool;
    - which Android version BayLibre's AOSP kit for the MediaTek Genio boards is on.
 10. **C10, LoRa hardware and band rules** (→ D4, T6).
-    Confirm that Meshtastic and MeshCore both support the same nRF52840 or ESP32-S3 boards with an SX1262, and which certified LoRa modules would fit the device's main board.
-    Read the current ETSI EN 300 220 for the 868 MHz sub-band edges, power and duty-cycle limits, and FCC Part 15 for 915 MHz.
+    **Done 2026-12-23:** the same boards run either network, one at a time; the band limits and the certified modules are in [LORA.md](LORA.md#boards-that-run-either-network).
+    The check was: confirm that Meshtastic and MeshCore both support the same nRF52840 or ESP32-S3 boards with an SX1262, and which certified LoRa modules would fit the device's main board.
+    And read the current ETSI EN 300 220 for the 868 MHz sub-band edges, power and duty-cycle limits, and FCC Part 15 for 915 MHz.
 11. **C11, mesh apps and licences** (→ D4, T6).
     Whether the Meshtastic and MeshCore Android apps connect over a USB cable as well as Bluetooth, the licences of the MeshCore apps, whether MeshCore has closed parts, and the exact terms of the Reticulum licence.
 12. **C12, prototypes and the market rules** (→ D3, D5).
