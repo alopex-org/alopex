@@ -10,7 +10,7 @@ Technical words are explained in the [glossary](GLOSSARY.md).
 
 **How to read it:**
 
-- Sources were checked on 2026-11-21.
+- Sources were checked on 2026-11-21, and those for [boards that run either network](#boards-that-run-either-network) and the [band rules](#certification-and-band-rules) on 2026-12-23.
 - Each section ends with the sources behind it, and the [Sources](#sources) section lists them all.
 - ⚠ marks a claim that isn't confirmed, or that sources disagree on; check it before relying on it.
 - "(unsourced)" marks a statement from general knowledge that wasn't checked against a source.
@@ -57,6 +57,24 @@ How the three networks compare.
 
 Sources: [Seeed Studio][seeed-compare], [Xebia][xebia-mc], [simeononsecurity][sos-compare], [CNX Software on MeshCore][cnx-meshcore], [MeshCore site][meshcore-site], [Meshtastic firmware][mt-firmware], [Meshtastic Android: AIDL removed][mt-android-api], [Meshtastic Linux hardware][mt-linux], [FOSDEM 2026 Reticulum talk][fosdem-rns], [Reticulum licence][rns-license].
 
+### Boards that run either network
+
+One LoRa design can run Meshtastic or MeshCore, whichever its user installs, but one at a time (check C10).
+
+- **The same boards are in both projects.**
+  Both build their firmware for boards with an SX1262 LoRa chip on an ESP32-S3, such as the Heltec V3, and on an nRF52840, such as the RAK4631 and the LilyGO T-Echo.
+- **One radio runs one network at a time.**
+  Each network is a separate firmware, and they use different radio settings, so changing network means installing the other firmware; running both at once would take two radios (unsourced).
+- **Meshtastic keeps to Europe's transmitting limit by itself.**
+  Its EU868 setting, the one it lists for Greece, uses 869.4–869.65 MHz with a 10% limit.
+- **MeshCore has to be set up for it.**
+  Its default frequency, 869.618 MHz, is in the same band, but its limit starts at 50%, so a device for Europe has to come with it set to 10%.
+- **MeshCore is used in Greece, thinly.**
+  On 2026-12-23 its public map showed about 57 devices there, about 39 of them repeaters, mostly around Thessaloniki and in Attica; 7 had been heard in the 30 days before.
+  People add devices to that map themselves, so it may miss some.
+
+Sources: [MeshCore boards][mc-boards], [Meshtastic boards][mt-boards], [Meshtastic region settings][mt-regions], [Meshtastic regions by country][mt-countries], [MeshCore default radio settings][mc-defaults], [MeshCore duty-cycle setting][mc-duty], [MeshCore map][mc-map].
+
 ## Devices that already combine a phone and LoRa
 
 What already exists, and why a built-in radio would still be new.
@@ -82,7 +100,7 @@ A small, low-power processor (a microcontroller such as an nRF52840 or ESP32-S3)
 - **The mesh keeps working while the main processor sleeps.**
   The small processor passes messages on and receives them using a few milliamps, and wakes the main processor only for messages meant for its user (unsourced).
 - **It runs the networks' own software unchanged.**
-  Both Meshtastic and MeshCore support nRF52840 and ESP32 boards with an SX1262, so the device could come with one and let users install the other (unsourced; check C10).
+  Both Meshtastic and MeshCore support nRF52840 and ESP32 boards with an SX1262, so the device could come with one and let users install the other ([Boards that run either network](#boards-that-run-either-network)).
 - **On Android, it shows up as a companion device** on a serial port, which the existing Meshtastic and MeshCore apps already talk to over a USB cable ⚠ (check C11).
 - **It keeps the radio's software apart** from the main processor: a fault in the mesh software can't reach the main operating system, and the small processor can be updated on its own.
 - **Cost:** a second processor and its software, which the project would also have to keep updated.
@@ -108,24 +126,54 @@ Sources: [Meshtastic Linux hardware][mt-linux], [lupyuen's Linux SX1262 driver][
 The rules a LoRa radio has to follow before a device with it can be sold, and while it is in use.
 
 - **Europe:** LoRa at 868 MHz falls under the rules for short-range devices (SRD): ETSI EN 300 220, a standard under the Radio Equipment Directive.
-  Each slice of the band (sub-band) limits the power and the share of time a device may transmit: 1% on 868.0–868.6 MHz, 0.1% on 868.7–869.2 MHz, and 10% at up to 500 mW on 869.4–869.65 MHz.
-  ⚠ The sources differ on some band edges and power limits; check the current standard (C10).
-- **United States:** 902–928 MHz under FCC Part 15, with no limit on transmitting time but rules on how the signal is sent (frequency hopping or digital modulation) (unsourced).
+  Each slice of the band (sub-band) limits the power and the share of time a device may transmit, its duty cycle.
+  The newest version of the standard, EN 300 220-2 V3.3.1 of March 2025, gives:
+
+  | Sub-band | Highest power (e.r.p.) | Duty cycle |
+  |---|---|---|
+  | 863–865 MHz | 25 mW | 0.1% |
+  | 865–868 MHz | 25 mW | 1% |
+  | 868.0–868.6 MHz | 25 mW | 1% |
+  | 868.7–869.2 MHz | 25 mW | 0.1% |
+  | 869.4–869.65 MHz | 500 mW | 10% |
+  | 869.7–870.0 MHz | 5 mW, or 25 mW | No limit at 5 mW, 1% at 25 mW |
+
+  "E.r.p." (effective radiated power) counts the antenna as well as the radio.
+  Instead of a duty cycle, a device may listen before it sends and move to a free channel ("polite spectrum access"), where the table gives a limit.
+  ⚠ Until when the EU still accepts the standard's earlier version wasn't confirmed; check it before any certification.
+- **United States:** 902–928 MHz under FCC Part 15, section 15.247, which allows two ways of sending:
+  - **digital modulation:** a signal at least 500 kHz wide, up to 1 W, and at most 8 dBm in any 3 kHz;
+  - **frequency hopping:** at least 50 channels for up to 1 W, or 25 to 49 channels, each 250 kHz or wider, for up to 0.25 W, staying at most 0.4 seconds on a channel in every 20 seconds (10 seconds for the wider channels).
+
+  Both assume an antenna gain of up to 6 dBi.
+  ⚠ The mesh networks' usual signals are narrower than 500 kHz (unsourced); how they meet this rule wasn't checked, and matters before a device is sold there.
 - **A certified LoRa module** can reduce the testing, as for cellular modules ([FEASIBILITY.md](FEASIBILITY.md#radio-and-network-certification)), but the finished device is still tested with all its radios together (unsourced).
+- **Certified modules with an SX1262,** as their makers describe them; ⚠ the certificates themselves weren't read:
+
+  | Module | Contains | Connects by | Size (mm) | Certified, says its maker |
+  |---|---|---|---|---|
+  | RAK4630 | nRF52840 and SX1262 | USB or UART | 15 × 23 × 3 | CE, FCC, ISED |
+  | RAK3112 | ESP32-S3 and SX1262 | USB, UART or SPI | Not stated | CE, FCC, ISED |
+  | Seeed Wio-SX1262 | SX1262 only | SPI | 11.6 × 11 × 2.95 | CE, FCC |
+  | Ebyte E22-900M22S | SX1262 only | Not stated | 14 × 20 | CE, FCC |
+
+  The first two suit the proposed design, a separate small processor; the last two suit a LoRa chip on the main processor.
+  Which one fits depends on the main board (decision D1).
 - **Time limits and the mesh:** passing on other people's messages uses the device's own transmitting time, so the software must stay within the limits for the region the user picks.
   Whoever uses the transmitter answers for this, so the prototype's software must enforce the region's limits (unsourced).
 
-Sources: [TTN EU868 parameters][ttn-eu868], [TTN duty cycle][ttn-duty], [CEPT ERC/REC 70-03 annex 1][cept-srd].
+Sources: [ETSI EN 300 220-2 V3.3.1][etsi-300220], [FCC section 15.247][fcc-15247], [CEPT ERC/REC 70-03 annex 1][cept-srd], [TTN duty cycle][ttn-duty], [RAK4630][rak4630], [RAK3112][rak3112], [Seeed Wio-SX1262][wio-sx1262], [Ebyte E22-900M22S][e22-m22s].
 
 ## Open questions
 
 - Which network to ship by default, or whether to ship both (decision D4).
 - Whether the companion apps work over a cable as well as Bluetooth (check C11).
-- Which certified LoRa modules fit the device's main board and battery (check C10).
+- Which of the certified LoRa modules fits the device, once its main board is chosen (decision D1).
+- How the mesh networks' signals meet the United States' rules ([Certification and band rules](#certification-and-band-rules)).
 
 ## Sources
 
-All checked on 2026-11-21.
+Checked on 2026-11-21, except where a line gives a later date.
 
 ### Mesh networks
 
@@ -139,6 +187,9 @@ All checked on 2026-11-21.
 - [Meshtastic Linux hardware][mt-linux]: `meshtasticd`, SPI and USB radios.
 - [FOSDEM 2026 Reticulum talk][fosdem-rns] and [Reticulum licence][rns-license]: the licence change (links updated on 2026-12-23).
 
+- [MeshCore boards][mc-boards] and [Meshtastic boards][mt-boards], [MeshCore default radio settings][mc-defaults] and [duty-cycle setting][mc-duty], [Meshtastic region settings][mt-regions] and [regions by country][mt-countries] (2026-12-23): MeshCore 1.19.0 and Meshtastic 2.8.3.
+- [MeshCore map][mc-map] (2026-12-23): devices placed in Greece, counted from the map's own data.
+
 ### Devices
 
 - [Hackster on the Spectre Pro][hackster-spectre] and [CNX Software on the Spectre Pro][cnx-spectre]: design and price.
@@ -149,6 +200,12 @@ All checked on 2026-11-21.
 
 - [TTN EU868 parameters][ttn-eu868] and [TTN duty cycle][ttn-duty]: EU sub-bands and limits.
 - [CEPT ERC/REC 70-03 annex 1][cept-srd]: the SRD band table.
+- [ETSI EN 300 220-2 V3.3.1][etsi-300220] (2026-12-23): Table 4 and Annex B, the newest version on ETSI's site.
+- [FCC section 15.247][fcc-15247] (2026-12-23): the text in force on 2026-12-18.
+
+### Modules
+
+- [RAK4630][rak4630], [RAK3112][rak3112], [Seeed Wio-SX1262][wio-sx1262] and [Ebyte E22-900M22S][e22-m22s] (2026-12-23): contents, connection, size and the certifications their makers name.
 
 [seeed-compare]: https://www.seeedstudio.com/blog/2026/03/23/meshcore-vs-meshtastic/
 [xebia-mc]: https://xebia.com/blog/meshtastic-to-meshcore/
@@ -158,6 +215,19 @@ All checked on 2026-11-21.
 [mt-firmware]: https://github.com/meshtastic/firmware
 [mt-android-api]: https://github.com/meshtastic/Meshtastic-Android/pull/5586
 [mt-linux]: https://meshtastic.org/docs/software/linux/hardware/
+[mt-boards]: https://github.com/meshtastic/firmware/tree/v2.8.3.65961e2/variants
+[mt-regions]: https://github.com/meshtastic/firmware/blob/v2.8.3.65961e2/src/mesh/RadioInterface.cpp
+[mt-countries]: https://meshtastic.org/docs/configuration/region-by-country/
+[mc-boards]: https://github.com/meshcore-dev/MeshCore/tree/companion-v1.19.0/variants
+[mc-defaults]: https://github.com/meshcore-dev/MeshCore/blob/companion-v1.19.0/platformio.ini
+[mc-duty]: https://github.com/meshcore-dev/MeshCore/blob/companion-v1.19.0/docs/cli_commands.md
+[mc-map]: https://map.meshcore.io/
+[etsi-300220]: https://www.etsi.org/deliver/etsi_en/300200_300299/30022002/03.03.01_60/en_30022002v030301p.pdf
+[fcc-15247]: https://www.ecfr.gov/current/title-47/section-15.247
+[rak4630]: https://docs.rakwireless.com/product-categories/wisduo/rak4630-module/datasheet/
+[rak3112]: https://docs.rakwireless.com/product-categories/wisduo/rak3112-module/datasheet/
+[wio-sx1262]: https://www.seeedstudio.com/Wio-SX1262-Wireless-Module-p-5981.html
+[e22-m22s]: https://www.cdebyte.com/products/E22-900M22S
 [fosdem-rns]: https://archive.fosdem.org/2026/events/attachments/9NCWUR-reticulum_community_meetup_implementations_migration_and_future/slides/267005/reticulum_dimz1j8.pdf
 [rns-license]: https://github.com/markqvist/Reticulum/blob/master/LICENSE
 [hackster-spectre]: https://www.hackster.io/news/spec5-s-spectre-pro-is-an-android-smartphone-with-off-grid-lora-mesh-connectivity-baf7d9a3bb23
