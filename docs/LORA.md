@@ -44,7 +44,7 @@ How the three networks compare.
 | Routing | Managed flooding; route-aware direct messages being added | Source routing through repeaters | Its own transport-agnostic routing (unsourced) |
 | Hop limit | 3 by default, at most 7 | ⚠ up to 64 | — |
 | Firmware licence | GPL-3.0 | MIT, with ⚠ closed binaries for paid features | Custom "Reticulum License", ⚠ not open source by the OSI definition |
-| Android app | Open source, with an AIDL service other apps can bind to (⚠ secondary source) | Companion apps (⚠ check their licences, C11) | Sideband and others (unsourced) |
+| Android app | Open source; version 2.8.0 (July 2026) removed the AIDL service that let other apps connect to it | Companion apps (⚠ check their licences, C11) | Sideband and others (unsourced) |
 | Runs on a Linux host | Yes: `meshtasticd` drives a radio over SPI or a USB adapter | ⚠ not found | Yes, it is a Python program (unsourced) |
 
 - **Meshtastic** is the largest and best known.
@@ -55,7 +55,7 @@ How the three networks compare.
 - **Reticulum** is the most general, carrying any kind of traffic over any kind of link.
   But according to a FOSDEM 2026 talk, its change of licence keeps it out of Debian and F-Droid, and it would need a legal check before the device could include it.
 
-Sources: [Seeed Studio][seeed-compare], [Xebia][xebia-mc], [simeononsecurity][sos-compare], [CNX Software on MeshCore][cnx-meshcore], [MeshCore site][meshcore-site], [Meshtastic firmware][mt-firmware], [Meshtastic Android API][mt-android-api], [Meshtastic Linux hardware][mt-linux], [FOSDEM 2026 Reticulum talk][fosdem-rns], [Reticulum licence][rns-license].
+Sources: [Seeed Studio][seeed-compare], [Xebia][xebia-mc], [simeononsecurity][sos-compare], [CNX Software on MeshCore][cnx-meshcore], [MeshCore site][meshcore-site], [Meshtastic firmware][mt-firmware], [Meshtastic Android: AIDL removed][mt-android-api], [Meshtastic Linux hardware][mt-linux], [FOSDEM 2026 Reticulum talk][fosdem-rns], [Reticulum licence][rns-license].
 
 ## Devices that already combine a phone and LoRa
 
@@ -101,7 +101,7 @@ The SX1262 connects straight to the main processor, and a background program suc
 - A hardware switch or a software setting that turns the LoRa transmitter off, like the privacy switches in task T1.
 - Software and permissions for the radio on the main operating system; for FoxieOS this would fall under its decision D9.
 
-Sources: [Meshtastic Linux hardware][mt-linux], [Meshtastic Android API][mt-android-api], [lupyuen's Linux SX1262 driver][lupyuen-sx1262].
+Sources: [Meshtastic Linux hardware][mt-linux], [lupyuen's Linux SX1262 driver][lupyuen-sx1262].
 
 ## Certification and band rules
 
@@ -135,9 +135,9 @@ All checked on 2026-11-21.
 - [CNX Software on MeshCore][cnx-meshcore]: MeshCore's design, and ⚠ a reader's claim of closed parts.
 - [MeshCore site][meshcore-site]: MIT licence.
 - [Meshtastic firmware][mt-firmware]: GPL-3.0 licence.
-- [Meshtastic Android API][mt-android-api]: the app's bound service, ⚠ via a secondary source.
+- [Meshtastic Android: AIDL removed][mt-android-api]: the change that took out the app's service for other apps; the source of versions 2.7.14 and 2.8.0 confirms it (checked on 2026-12-23).
 - [Meshtastic Linux hardware][mt-linux]: `meshtasticd`, SPI and USB radios.
-- [FOSDEM 2026 Reticulum talk][fosdem-rns] and [Reticulum licence][rns-license]: the licence change.
+- [FOSDEM 2026 Reticulum talk][fosdem-rns] and [Reticulum licence][rns-license]: the licence change (links updated on 2026-12-23).
 
 ### Devices
 
@@ -156,10 +156,10 @@ All checked on 2026-11-21.
 [cnx-meshcore]: https://www.cnx-software.com/2025/07/19/meshcore-lightweight-alternative-to-meshtastic-for-lora-based-off-grid-messaging/
 [meshcore-site]: https://meshcore.io
 [mt-firmware]: https://github.com/meshtastic/firmware
-[mt-android-api]: https://meshtastic.github.io/Meshtastic-Android/core/service/org.meshtastic.core.service/index.html
+[mt-android-api]: https://github.com/meshtastic/Meshtastic-Android/pull/5586
 [mt-linux]: https://meshtastic.org/docs/software/linux/hardware/
-[fosdem-rns]: https://fosdem.org/2026/events/attachments/9NCWUR-reticulum_community_meetup_implementations_migration_and_future/slides/262533/reticulum_dimz1j8.pdf
-[rns-license]: https://git.hackliberty.org/Git-Mirrors/Reticulum/src/branch/master/docs/source/license.rst
+[fosdem-rns]: https://archive.fosdem.org/2026/events/attachments/9NCWUR-reticulum_community_meetup_implementations_migration_and_future/slides/267005/reticulum_dimz1j8.pdf
+[rns-license]: https://github.com/markqvist/Reticulum/blob/master/LICENSE
 [hackster-spectre]: https://www.hackster.io/news/spec5-s-spectre-pro-is-an-android-smartphone-with-off-grid-lora-mesh-connectivity-baf7d9a3bb23
 [cnx-spectre]: https://www.cnx-software.com/2025/11/04/200-specfive-spectre-pro-android-12-smartphone-integrates-lora-mesh-connectivity/
 [hackster-magtastic]: https://www.hackster.io/news/joseph-digiovanni-s-magtastic-literally-sticks-a-meshtastic-node-on-the-back-of-your-phone-c8a2e6b34ead

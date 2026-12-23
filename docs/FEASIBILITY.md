@@ -494,7 +494,7 @@ All checked on 2026-11-20.
 - [Qualcomm on extended support][qc-longevity] and [Android Authority on extended support][aa-longevity]: up to eight years of updates for manufacturers that opt in.
 - [Android Authority on Longevity GRF][aa-grf]: vendor software reused for seven Android versions.
 - [Qualcomm: Android on Dragonwing][qc-android-dw]: Android listed for the QCS6490.
-- [Qualcomm kernel docs][qc-kernel]: Qualcomm Linux on Linux 6.18 for the RB3 Gen 2.
+- [Qualcomm kernel docs][qc-kernel]: Qualcomm Linux on Linux 6.18 for the RB3 Gen 2; ⚠ the page asked for a sign-in on 2026-12-23.
 - [Radxa support matrix][radxa-matrix]: Android 12 for the Rock 5B.
 - [Advantech RK3588 Android 14][advantech-rk3588]: Android 14 on kernel 6.1 for the RK3588.
 - [NXP RN00201][nxp-rn00201]: Android 17 on kernel 6.18 for the i.MX 8M Plus and i.MX 95.
@@ -523,7 +523,7 @@ All checked on 2026-11-20.
 - [9to5Google on Motorola][9to5-moto] and [The Register on Motorola][reg-moto]: the Motorola–GrapheneOS partnership.
 - [Notebookcheck][nbc-moto] and [Android Authority on GrapheneOS's plans][aa-moto-plans]: GrapheneOS's hardware requirements for Motorola.
 - [Android Authority on the Signature 27][aa-sig27]: ⚠ the first supported Motorola phone.
-- [Gigaset blog][gigaset-volla] and [Sailfish OS forum][sfos-quintus]: who builds Volla's phones.
+- [Gigaset blog][gigaset-volla] and [Sailfish OS forum][sfos-quintus]: who builds Volla's phones; ⚠ the Gigaset post was gone on 2026-12-23.
 
 ### ODM costs and the memory market
 
@@ -545,7 +545,7 @@ All checked on 2026-11-20.
 
 - [dev.to certification guide][devto-cert]: FCC, CE, PTCRB and GCF, with ⚠ cost figures.
 - [ECN][ecn-carrier] and [Taoglas][taoglas-cert]: reusing a module's FCC approval.
-- [PTCRB][ptcrb-10steps] and [Cetecom][cetecom-ptcrb]: building PTCRB certification on a certified module.
+- [PTCRB][ptcrb-10steps] and [Cetecom][cetecom-ptcrb]: building PTCRB certification on a certified module; ⚠ the PTCRB file was gone on 2026-12-23.
 - [Circuit Cellar][cc-cert] and [Hologram community][hologram-cert]: ⚠ older cost figures.
 - [Qualcomm 5G licensing][qc-5g-licensing]: Qualcomm's handset royalty.
 - [WiseHarbor via ip-finance][wiseharbor]: Ericsson's rates and an aggregate estimate.
@@ -635,7 +635,7 @@ All checked on 2026-11-20.
 [qc-5g-licensing]: https://www.qualcomm.com/content/dam/qcomm-martech/dm-assets/documents/qualcomm-5g-handset-licensing-program.pdf
 [wiseharbor]: https://groups.google.com/g/ip-finance/c/0A0JYJUTWqk
 [techradar-nokia]: https://www.techradar.com/news/nokia-expects-to-make-euro3-from-every-5g-smartphone
-[stout-sep]: https://www.stout.com/-/media/pdf/2022_stout-sep-privateer-report.pdf
+[stout-sep]: https://www.stout.com/-/media/pdf/article-commentary-report-whitepaper/2022_stout-sep-privateer-report-clean.pdf
 [ec-ecodesign]: https://single-market-economy.ec.europa.eu/news/new-eu-rules-durable-energy-efficient-and-repairable-smartphones-and-tablets-start-applying-2025-06-20_en
 [eurlex-1670]: https://eur-lex.europa.eu/eli/reg/2023/1670/oj/eng
 [eurlex-2006]: https://eur-lex.europa.eu/eli/reg/2025/2006/oj/eng
