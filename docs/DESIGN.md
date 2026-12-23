@@ -89,7 +89,7 @@ Decided at the founding meeting, 2026-11-24.
   - **size:** pocket-sized if possible;
   - **software:** a Linux distribution for now (decision D6); which one is FoxieOS's decision.
 
-  Its main board, screen and controls, power, case and other radios are open, through task T1 and decisions D1–D4.
+  Its main board, screen and controls, power, case and other radios are open, through task T1 and decision D1.
 - **Why:** the members confirmed it at the founding meeting; its reasons aren't written down here yet.
 - **Turned down:** a phone as the device, the project's earlier aim; its research stays as background ([FEASIBILITY.md](FEASIBILITY.md)).
 
@@ -130,7 +130,7 @@ Decided 2026-11-20, following FoxieOS's decision D3, and confirmed at the foundi
 
 ### LoRa mesh radio as a core feature
 
-Decided 2026-11-21, kept for the cyber-deck and confirmed at the founding meeting on 2026-11-24; which network to use is open (roadmap decision D4).
+Decided 2026-11-21, kept for the cyber-deck and confirmed at the founding meeting on 2026-11-24; it comes with Meshtastic, and its user can install MeshCore instead (roadmap decision D4).
 
 - **What:** the device has a LoRa radio on its own circuit board, for messaging over a mesh network such as Meshtastic or MeshCore, with no mobile network or Wi-Fi.
   The proposed design is a small separate processor (a microcontroller) with its own LoRa chip, connected to the main processor by a cable-like link (UART or USB), running the mesh network's own software ([LORA.md](LORA.md#integrating-the-radio)).

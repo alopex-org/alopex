@@ -42,7 +42,7 @@ Technical words are explained in the [glossary](GLOSSARY.md).
 
 - **Decision D1 (route to a prototype):** the handheld is the option "a development board in a case of the project's own".
 - **Decision D2 (cellular or Wi-Fi only):** it is Wi-Fi only, as decided on 2026-12-23.
-- **Decision D4 (LoRa mesh network):** it uses Meshtastic, the network the roadmap recommends as the default, with MeshCore as the other choice.
+- **Decision D4 (LoRa mesh network):** it uses Meshtastic, the network decision D4 chose as the default.
 - **Task T1 (hardware requirements):** its switches and swappable battery are one answer to questions T1 asks: which parts the kill switches turn off, and which parts the owner can replace.
 - **Decision D6 (operating system of the first prototype):** raised by this proposal, because the project was set up to build hardware for an operating system based on Android; decided on 2026-11-24 as a Linux distribution, for now.
 - **Task T7 (handheld test build):** new with this proposal, to build one on the bench before anything is decided.

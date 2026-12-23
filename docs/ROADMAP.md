@@ -14,7 +14,7 @@ Technical words are explained in the [glossary](GLOSSARY.md).
 - **Founding meeting, 2026-11-24:** the members chose the maintainer and confirmed the project's foundations ([governance](https://github.com/alopex-org/.github/blob/main/GOVERNANCE.md#the-founding-meeting)).
   The meeting also took decision D5: a prototype first, then a product.
 - **Maintainers, 2026-11-26:** the maintainer chosen at the meeting appointed two more, @evansyrsiris and @Leandros64, as the meeting foresaw ([governance](https://github.com/alopex-org/.github/blob/main/GOVERNANCE.md#maintainers)).
-- **Decided 2026-12-23:** the cyber-deck doesn't connect to mobile networks (decision D2), and its prototypes stay with the maintainers (decision D3).
+- **Decided 2026-12-23:** the cyber-deck doesn't connect to mobile networks (decision D2), its prototypes stay with the maintainers (decision D3), and it comes with Meshtastic, with MeshCore for users who install it (decision D4).
 - **Shortlist, 2026-11-24:** the boards most in view for the main board, for now: the Raspberry Pi 5, the Orange Pi 5 and 6, the Raspberry Pi Zero 2 W, and LattePanda's x86 boards ([SHORTLIST.md](SHORTLIST.md)).
   None is chosen; the main board is decision D1.
 - **Earlier proposal:** a Raspberry Pi handheld as the first prototype ([HANDHELD.md](HANDHELD.md)); it is now one option for the cyber-deck, not a plan.
@@ -53,7 +53,7 @@ Technical words are explained in the [glossary](GLOSSARY.md).
 | [D1](#d1-route-to-a-prototype) | How is the cyber-deck built, and around what main board? | Open | A prototype |
 | [D2](#d2-cellular-or-wi-fi-only) | Does the cyber-deck connect to mobile networks, or not? | Decided 2026-12-23: no, Wi-Fi only | D1 |
 | [D3](#d3-sharing-prototypes) | Do prototypes stay with the maintainers, or reach other enthusiasts, and how? | Decided 2026-12-23: they stay with the maintainers | D1 |
-| [D4](#d4-lora-mesh-network) | Which LoRa mesh network does the device come with: Meshtastic, MeshCore or both? | Open | T6 |
+| [D4](#d4-lora-mesh-network) | Which LoRa mesh network does the device come with: Meshtastic, MeshCore or both? | Decided 2026-12-23: Meshtastic, and MeshCore if the user installs it | T6 |
 | [D5](#d5-prototype-or-product) | Does the project stop at a prototype, or aim at a product it sells? | Decided 2026-11-24: a prototype first, then a product | D1, D3, T4, T5 |
 | [D6](#d6-operating-system-of-the-first-prototype) | What operating system does the cyber-deck run? | Decided 2026-11-24: a Linux distribution, for now | D1 |
 
@@ -106,14 +106,16 @@ Whether the design files are published wasn't part of the decision.
 ### D4: LoRa mesh network
 
 Which mesh network the LoRa radio runs.
-Open; needed by T6.
+**Decided 2026-12-23: both. The device comes with Meshtastic, and its user can install MeshCore instead.**
 
-- **Options** ([LORA.md](LORA.md#the-mesh-networks)):
+The radio runs one network at a time, so the prototype has only Meshtastic to set up, and needs a LoRa board that both projects support ([LORA.md](LORA.md#boards-that-run-either-network)).
+
+- **Options weighed** ([LORA.md](LORA.md#the-mesh-networks)):
   - **Meshtastic:** the largest network, under the GPL-3.0 licence; messages spread to every neighbour, which needs no planning but uses more airtime.
   - **MeshCore:** under the MIT licence; messages travel through fixed repeaters, which works better at scale where repeaters exist.
   - **Both:** hardware that runs either network's software, with one as the default and the other installable by the user.
   - **Reticulum:** the most general, but its licence keeps it out of Debian and F-Droid.
-- **Recommendation:** both, with Meshtastic as the default because more people use it, and check C10 confirmed that one LoRa design runs either.
+- **Why:** more people use Meshtastic, and check C10 confirmed that one LoRa design runs either.
 
 ### D5: prototype or product
 
@@ -218,7 +220,7 @@ On hold until after the prototype: having an ODM build a phone is a route to a p
 ### T6: LoRa bench work
 
 Trying the LoRa radio design on the bench.
-**Hands-on.** Needs task T1, decision D4 and check C11, and the maintainers to buy a LoRa development board.
+**Hands-on.** Needs task T1 and check C11, and the maintainers to buy a LoRa development board.
 Can run alongside task T2.
 
 - Connect a small board with an SX1262 LoRa chip, such as an nRF52840 or ESP32-S3 board that Meshtastic and MeshCore support, to the task T2 board by UART or USB.
@@ -251,12 +253,12 @@ Can run alongside task T2; Linux is enough to test the hardware, whatever decisi
 The longest chains of work, where each step waits for the one before:
 
 - T1 → C9 and C15 → T2;
-- at the same time, T1 → D4 → T6;
+- at the same time, T1 and C11 → T6;
 - if the maintainers want it, T1 → C13 and C14 → T7.
 
-They come together in D4, and then D1.
+They come together in D1.
 Check C12 comes before any prototype leaves the maintainers' hands.
-Decisions D2, D3, D5 and D6, which D1 also needed, are taken.
+Decisions D2 to D6, which D1 also needed, are taken.
 
 ## Not planned
 
@@ -301,7 +303,7 @@ Do it before the task that relies on it (shown by →), then update the docs tha
     **Done 2026-12-23:** the same boards run either network, one at a time; the band limits and the certified modules are in [LORA.md](LORA.md#boards-that-run-either-network).
     The check was: confirm that Meshtastic and MeshCore both support the same nRF52840 or ESP32-S3 boards with an SX1262, and which certified LoRa modules would fit the device's main board.
     And read the current ETSI EN 300 220 for the 868 MHz sub-band edges, power and duty-cycle limits, and FCC Part 15 for 915 MHz.
-11. **C11, mesh apps and licences** (→ D4, T6).
+11. **C11, mesh apps and licences** (→ T6).
     Whether the Meshtastic and MeshCore Android apps connect over a USB cable as well as Bluetooth, the licences of the MeshCore apps, whether MeshCore has closed parts, and the exact terms of the Reticulum licence.
 12. **C12, prototypes and the market rules** (→ any change to D3).
     Whether building prototypes for the maintainers' own use, publishing the design files, or handing devices to other enthusiasts for free or at cost counts as putting them on the EU market under the Radio Equipment Directive, the ecodesign and battery rules and the Cyber Resilience Act.
