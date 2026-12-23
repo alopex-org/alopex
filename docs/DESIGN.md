@@ -7,7 +7,7 @@ The research and sources behind it are in [FEASIBILITY.md](FEASIBILITY.md), and 
 ## In short
 
 - The project works toward a cyber-deck, a portable computer of its own, in cheap steps (decided at the founding meeting on 2026-11-24).
-- Its primary purpose is to be user-serviceable; it has LoRa and Wi-Fi, is meant to be pocket-sized if possible, and runs a Linux distribution for now.
+- Its primary purpose is to be user-serviceable; it has LoRa, Wi-Fi and hardware kill switches, is meant to be pocket-sized if possible, and runs a Linux distribution for now.
 - A LoRa radio for messaging without a mobile network is a core feature.
 - Its main board, screen and controls, power, case and other radios are undecided ([CYBERDECK.md](CYBERDECK.md)).
 - It builds a prototype first, then a product (decision D5, decided 2026-11-24).
@@ -19,7 +19,7 @@ The research and sources behind it are in [FEASIBILITY.md](FEASIBILITY.md), and 
 
 The project works toward a cyber-deck: a portable computer of its own ([A cyber-deck as the device](#a-cyber-deck-as-the-device)).
 Its primary purpose is to be **user-serviceable**: a portable computer its owner can open, repair and change.
-It has LoRa and Wi-Fi, is meant to be pocket-sized if possible, and runs a Linux distribution for now (roadmap decision D6).
+It has LoRa, Wi-Fi and hardware kill switches, is meant to be pocket-sized if possible, and runs a Linux distribution for now (roadmap decision D6).
 Its main board, screen and controls, power, case and other radios are still open.
 
 A LoRa radio for messaging without a mobile network, over a mesh of other devices, is a core feature of any device the project works toward ([LoRa mesh radio](#lora-mesh-radio-as-a-core-feature)).
@@ -85,6 +85,7 @@ Decided at the founding meeting, 2026-11-24.
 - **What:** the device the project works toward is a cyber-deck, a portable computer of the project's own ([CYBERDECK.md](CYBERDECK.md)):
   - **primary purpose:** user-serviceable, so its owner can open it, repair it and replace its parts;
   - **radios:** LoRa, decided earlier ([LoRa mesh radio](#lora-mesh-radio-as-a-core-feature)), and Wi-Fi;
+  - **kill switches:** physical switches that turn a part off so that software can't turn it back on; which parts is task T1;
   - **size:** pocket-sized if possible;
   - **software:** a Linux distribution for now (decision D6); which one is FoxieOS's decision.
 

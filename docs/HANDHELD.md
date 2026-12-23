@@ -2,7 +2,7 @@
 
 **Status: earlier proposal, now one option.**
 This page describes a first prototype proposed on 2026-11-23: a rugged handheld built around a Raspberry Pi, for private messaging with and without a network.
-Since then, the founding meeting confirmed that the project works toward a user-serviceable cyber-deck with LoRa and Wi-Fi, pocket-sized if possible, running a Linux distribution for now ([CYBERDECK.md](CYBERDECK.md)); this handheld, larger than pocket-sized, is one option to learn from, not a plan.
+Since then, the founding meeting confirmed that the project works toward a user-serviceable cyber-deck with LoRa, Wi-Fi and hardware kill switches, pocket-sized if possible, running a Linux distribution for now ([CYBERDECK.md](CYBERDECK.md)); this handheld, larger than pocket-sized, is one option to learn from, not a plan.
 Nothing on it is decided.
 The maintainers weigh it in roadmap decisions [D1](ROADMAP.md#d1-route-to-a-prototype) (route to a prototype) and [D2](ROADMAP.md#d2-cellular-or-wi-fi-only) (cellular or Wi-Fi only).
 Decision [D6](ROADMAP.md#d6-operating-system-of-the-first-prototype) (operating system of the first prototype) was still open when this was written; the founding meeting has since chosen a Linux distribution, for now.
@@ -42,7 +42,7 @@ Technical words are explained in the [glossary](GLOSSARY.md).
 - **Decision D1 (route to a prototype):** the handheld is the option "a development board in a case of the project's own".
 - **Decision D2 (cellular or Wi-Fi only):** it is Wi-Fi only, the cheaper kind; the decision is open, and the roadmap recommends taking it on what task T1's requirements ask for.
 - **Decision D4 (LoRa mesh network):** it uses Meshtastic, the network the roadmap recommends as the default, with MeshCore as the other choice.
-- **Task T1 (hardware requirements):** its switches and swappable battery are one answer to questions T1 asks, about hardware switches and about which parts the owner can replace.
+- **Task T1 (hardware requirements):** its switches and swappable battery are one answer to questions T1 asks: which parts the kill switches turn off, and which parts the owner can replace.
 - **Decision D6 (operating system of the first prototype):** raised by this proposal, because the project was set up to build hardware for an operating system based on Android; decided on 2026-11-24 as a Linux distribution, for now.
 - **Task T7 (handheld test build):** new with this proposal, to build one on the bench before anything is decided.
 
@@ -101,7 +101,7 @@ Switches on the edge of the case cut the power to the USB Wi-Fi adapter, the LoR
   A part whose power is cut can still be powered, partly, through the wires that carry its data, so cutting only the 3.3 V or 5 V line may not switch it off fully (unsourced; check C14).
 - **Let the operating system see each switch,** so software doesn't keep using a part that is switched off (unsourced).
 - **Never cut the LoRa radio's antenna instead of its power,** which can damage the radio (unsourced).
-- Task T1 asks about hardware switches; these four are the handheld's answer.
+- The cyber-deck has kill switches; which parts they turn off is task T1's question, and these four are the handheld's answer.
 
 ### Battery
 

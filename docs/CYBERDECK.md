@@ -2,7 +2,7 @@
 
 **Status: decided, details open.**
 Since 2026-11-24, the project works toward a cyber-deck: a portable computer of its own, confirmed at the members' founding meeting.
-Its primary purpose is to be user-serviceable; it has LoRa and Wi-Fi, is meant to be pocket-sized if possible, and runs a Linux distribution for now ([What is decided](#what-is-decided)).
+Its primary purpose is to be user-serviceable; it has LoRa, Wi-Fi and hardware kill switches, is meant to be pocket-sized if possible, and runs a Linux distribution for now ([What is decided](#what-is-decided)).
 Its main board, screen and controls, power, case and other radios are undecided.
 This page says what a cyber-deck is, what is decided for this one, what is undecided and where each question is decided, and describes cyber-decks that already exist.
 Technical words are explained in the [glossary](GLOSSARY.md).
@@ -17,7 +17,7 @@ Technical words are explained in the [glossary](GLOSSARY.md).
 ## In short
 
 - A cyber-deck is a custom-built, portable computer, often made for one purpose, nominally with a keyboard and a screen.
-- The project builds one: user-serviceable and portable, with LoRa and Wi-Fi, pocket-sized if possible, running a Linux distribution for now.
+- The project builds one: user-serviceable and portable, with LoRa, Wi-Fi and hardware kill switches, pocket-sized if possible, running a Linux distribution for now.
 - Its main board, screen and controls, power, case and other radios are undecided.
 - The first step is a list of requirements (roadmap task T1); the open decisions follow from it.
 - The earlier research into a phone, development boards and a Raspberry Pi handheld is background for those decisions, not a plan.
@@ -42,6 +42,9 @@ Decided at the founding meeting on 2026-11-24 ([DESIGN.md](DESIGN.md#a-cyber-dec
   What exactly that requires is task T1.
 - **LoRa and Wi-Fi.**
   The LoRa mesh radio was decided on 2026-11-21 ([LORA.md](LORA.md)); which network it runs is decision D4.
+- **Hardware kill switches.**
+  Physical switches that turn a part off so that software can't turn it back on.
+  Which parts they turn off is task T1; whether a radio's disable pin is enough, or its power has to be cut, is check C16.
 - **Pocket-sized if possible.**
   Size is a target, weighed against being user-serviceable and against battery life in task T1.
 - **A Linux distribution, for now.**
@@ -60,7 +63,7 @@ Task T1 drafts the requirements, and the maintainers decide through the roadmap 
 | Its other radios, such as Bluetooth and satellite positioning | Task T1 |
 | Which mesh network its LoRa radio runs | Decision [D4](ROADMAP.md#d4-lora-mesh-network) |
 | Its power: battery, charging and battery life | Task T1 |
-| Privacy and security, such as hardware switches and secure boot | Task T1 |
+| Which parts the kill switches turn off, and other privacy and security questions, such as secure boot | Task T1 |
 | Its case | Task T1 |
 | Which Linux distribution it runs | [FoxieOS](https://github.com/alopex-org/foxieos), with decision [D6](ROADMAP.md#d6-operating-system-of-the-first-prototype) here |
 | Who gets the prototypes | Decision [D3](ROADMAP.md#d3-sharing-prototypes) |
