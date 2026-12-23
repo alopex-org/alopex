@@ -50,6 +50,11 @@ Decided at the founding meeting on 2026-11-24 ([DESIGN.md](DESIGN.md#a-cyber-dec
 - **A Linux distribution, for now.**
   Which one is FoxieOS's decision; "for now" leaves room to revisit it (decision D6).
 
+Decided since, on 2026-12-23:
+
+- **No mobile networks.**
+  It connects through Wi-Fi and LoRa only, with no cellular module (decision [D2](ROADMAP.md#d2-cellular-or-wi-fi-only)).
+
 ## What is undecided
 
 Task T1 drafts the requirements, and the maintainers decide through the roadmap items named.
@@ -59,7 +64,6 @@ Task T1 drafts the requirements, and the maintainers decide through the roadmap 
 | What user-serviceable means in practice: which parts the owner can replace, with what tools | Task [T1](ROADMAP.md#t1-hardware-requirements) |
 | Its exact size, its screen, and how it is typed on and controlled | Task T1 |
 | How it is built, and around what main board | Decision [D1](ROADMAP.md#d1-route-to-a-prototype) |
-| Whether it also connects to mobile networks | Decision [D2](ROADMAP.md#d2-cellular-or-wi-fi-only) |
 | Its other radios, such as Bluetooth and satellite positioning | Task T1 |
 | Which mesh network its LoRa radio runs | Decision [D4](ROADMAP.md#d4-lora-mesh-network) |
 | Its power: battery, charging and battery life | Task T1 |
