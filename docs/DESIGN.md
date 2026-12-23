@@ -38,7 +38,7 @@ The project does **not**:
 
 Every route to a device sold as a product involves the same parties; what changes from route to route is who plays each part.
 A prototype that isn't sold is never "placed on the market", so the chain below matters once the project moves to a product (decision D5).
-It was written for a phone; for the cyber-deck, the parts about modules and mobile networks apply only if decision D2 chooses a cellular device.
+It was written for a phone; for the cyber-deck, the parts about modules and mobile networks don't apply, because decision D2 chose no mobile networks.
 
 ```
 Chip maker, for example Qualcomm or MediaTek
@@ -84,7 +84,7 @@ Decided at the founding meeting, 2026-11-24.
 
 - **What:** the device the project works toward is a cyber-deck, a portable computer of the project's own ([CYBERDECK.md](CYBERDECK.md)):
   - **primary purpose:** user-serviceable, so its owner can open it, repair it and replace its parts;
-  - **radios:** LoRa, decided earlier ([LoRa mesh radio](#lora-mesh-radio-as-a-core-feature)), and Wi-Fi;
+  - **radios:** LoRa, decided earlier ([LoRa mesh radio](#lora-mesh-radio-as-a-core-feature)), and Wi-Fi, with no connection to mobile networks (decision D2);
   - **kill switches:** physical switches that turn a part off so that software can't turn it back on; which parts is task T1;
   - **size:** pocket-sized if possible;
   - **software:** a Linux distribution for now (decision D6); which one is FoxieOS's decision.
@@ -144,7 +144,7 @@ Decided 2026-11-21, kept for the cyber-deck and confirmed at the founding meetin
 
 Proposed (roadmap decision D1).
 
-- **What:** write the cyber-deck's requirements (task T1), and try candidate hardware on development boards (T2), and on a cellular module's evaluation kit only if decision D2 chooses a cellular device (T3).
+- **What:** write the cyber-deck's requirements (task T1), and try candidate hardware on development boards (T2).
   Only then choose how the prototype is built.
 - **Why:** every route starts from a list of requirements.
   The bench work is cheap, and shows whether the team can keep a board's software up to date.

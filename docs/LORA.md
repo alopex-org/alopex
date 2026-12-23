@@ -28,7 +28,7 @@ Technical words are explained in the [glossary](GLOSSARY.md).
   It runs the mesh network's software itself, keeps the mesh working while the main processor sleeps, and can run Meshtastic's or MeshCore's software ([Integrating the radio](#integrating-the-radio)).
 - **The LoRa radio needs its own certification for short-range devices:** ETSI EN 300 220 under the Radio Equipment Directive in Europe, and FCC Part 15 in the United States.
   In Europe it may also transmit only for a limited share of the time, the duty cycle ([Certification](#certification-and-band-rules)).
-- **It costs little on its own,** and doesn't depend on decision D2 (mobile phone or Wi-Fi only): a Wi-Fi-only device with LoRa can still send messages without a network.
+- **It costs little on its own,** and suits a device with no mobile networks (decision D2): with LoRa, it can still send messages where there is no Wi-Fi.
 
 ## Terms
 

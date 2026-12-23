@@ -14,6 +14,7 @@ Technical words are explained in the [glossary](GLOSSARY.md).
 - **Founding meeting, 2026-11-24:** the members chose the maintainer and confirmed the project's foundations ([governance](https://github.com/alopex-org/.github/blob/main/GOVERNANCE.md#the-founding-meeting)).
   The meeting also took decision D5: a prototype first, then a product.
 - **Maintainers, 2026-11-26:** the maintainer chosen at the meeting appointed two more, @evansyrsiris and @Leandros64, as the meeting foresaw ([governance](https://github.com/alopex-org/.github/blob/main/GOVERNANCE.md#maintainers)).
+- **Decided 2026-12-23:** the cyber-deck doesn't connect to mobile networks (decision D2).
 - **Shortlist, 2026-11-24:** the boards most in view for the main board, for now: the Raspberry Pi 5, the Orange Pi 5 and 6, the Raspberry Pi Zero 2 W, and LattePanda's x86 boards ([SHORTLIST.md](SHORTLIST.md)).
   None is chosen; the main board is decision D1.
 - **Earlier proposal:** a Raspberry Pi handheld as the first prototype ([HANDHELD.md](HANDHELD.md)); it is now one option for the cyber-deck, not a plan.
@@ -41,7 +42,7 @@ Technical words are explained in the [glossary](GLOSSARY.md).
 ## Phases
 
 1. **Requirements:** what the cyber-deck is for and what it must have (T1).
-2. **Bench work:** trying candidate hardware on development boards (T2), and on a cellular module's evaluation kit if the cyber-deck is to be cellular (T3).
+2. **Bench work:** trying candidate hardware on development boards (T2), and the LoRa radio (T6).
 3. **A prototype:** decisions D1–D3, taken on what the first two phases show, then a prototype built in small numbers.
    A product follows once the prototype proves the design (decision D5).
 
@@ -50,7 +51,7 @@ Technical words are explained in the [glossary](GLOSSARY.md).
 | ID | Question | Status | Needed by |
 |---|---|---|---|
 | [D1](#d1-route-to-a-prototype) | How is the cyber-deck built, and around what main board? | Open | A prototype |
-| [D2](#d2-cellular-or-wi-fi-only) | Does the cyber-deck connect to mobile networks, or not? | Open | D1 |
+| [D2](#d2-cellular-or-wi-fi-only) | Does the cyber-deck connect to mobile networks, or not? | Decided 2026-12-23: no, Wi-Fi only | D1 |
 | [D3](#d3-sharing-prototypes) | Do prototypes stay with the maintainers, or reach other enthusiasts, and how? | Open | D1 |
 | [D4](#d4-lora-mesh-network) | Which LoRa mesh network does the device come with: Meshtastic, MeshCore or both? | Open | T6 |
 | [D5](#d5-prototype-or-product) | Does the project stop at a prototype, or aim at a product it sells? | Decided 2026-11-24: a prototype first, then a product | D1, D3, T4, T5 |
@@ -63,8 +64,9 @@ Open; needed before a prototype is built.
 
 - **Options,** none of them preferred yet:
   - a ready-made board, such as a single-board computer, in a case of the project's own;
-  - a computer module on a board of the project's own (a carrier board);
-  - a main board of the project's own around a cellular module, if decision D2 chooses a cellular device ([FEASIBILITY.md](FEASIBILITY.md#routes-to-a-device)).
+  - a computer module on a board of the project's own (a carrier board).
+
+  A main board around a cellular module was a third option, until decision D2 chose no mobile networks.
 
   Whatever is chosen has to run a Linux distribution, fit a pocket-sized device if possible, and let the owner service it.
   [SHORTLIST.md](SHORTLIST.md) compares the boards most in view on 2026-11-24: the Raspberry Pi 5 and Zero 2 W, the Orange Pi 5 and 6, and LattePanda's x86 boards.
@@ -77,12 +79,14 @@ Open; needed before a prototype is built.
 ### D2: cellular or Wi-Fi only
 
 Whether the cyber-deck also connects to mobile networks.
-Open; needed by D1.
-Wi-Fi is decided either way ([CYBERDECK.md](CYBERDECK.md#what-is-decided)).
+**Decided 2026-12-23: no. It has Wi-Fi and LoRa, and doesn't connect to mobile networks.**
+
+This keeps the cellular module, the mobile networks' approval and their patent licences out of the project.
+
+**Options weighed:**
 
 - A **Wi-Fi-only device**, such as a tablet, needs no cellular module, no approval from mobile networks and no mobile-network patent licences.
 - A **cellular device,** like a mobile phone, works wherever there is a mobile network, and costs more at every step.
-- **Recommendation:** decide on what task T1's requirements ask for.
 
 ### D3: sharing prototypes
 
@@ -160,7 +164,7 @@ The list of what the cyber-deck must offer.
   - its screen, and how it is typed on and controlled;
   - its main board, its Linux support, and how long its software gets fixes;
   - how the LoRa radio and Wi-Fi are built in, and for which bands ([LORA.md](LORA.md));
-  - its other radios: mobile networks, Bluetooth, satellite positioning;
+  - its other radios: Bluetooth, satellite positioning;
   - its power: battery, charging and battery life;
   - which parts the hardware kill switches turn off;
   - other privacy and security questions, such as secure boot; if it has secure boot, who holds the key ([DESIGN.md](DESIGN.md#each-party-keeps-its-own-keys));
@@ -190,8 +194,8 @@ Trying candidate boards for the cyber-deck on the bench.
 ### T3: cellular module evaluation kit
 
 Trying a cellular module on its evaluation kit.
-On hold unless decision D2 chooses a cellular device.
-The steps below, and checks C4 and C5, were written for the earlier phone plan, around an Android BSP; if D2 chooses a cellular device, they are rewritten for the operating system decision D6 settles.
+Not needed: decision D2 chose no mobile networks.
+The steps below, and checks C4 and C5, were written for the earlier phone plan, around an Android BSP, and are kept only in case D2 is revisited.
 **Hands-on.** Needs task T2 and checks C4 and C5, and the maintainers to buy the kit and sign up for any supplier website.
 
 - Try one cellular module that comes with an Android BSP, on its evaluation kit.
@@ -246,13 +250,13 @@ Can run alongside task T2; Linux is enough to test the hardware, whatever decisi
 
 The longest chains of work, where each step waits for the one before:
 
-- T1 → C9 and C15 → T2, then T3 if decision D2 chooses a cellular device;
+- T1 → C9 and C15 → T2;
 - at the same time, T1 → D4 → T6;
 - if the maintainers want it, T1 → C13 and C14 → T7;
 - check C12 → D3.
 
-They come together in D2, D3 and D4, and then D1.
-Decisions D5 and D6, which D1 also needed, were taken on 2026-11-24.
+They come together in D3 and D4, and then D1.
+Decisions D2, D5 and D6, which D1 also needed, are taken.
 
 ## Not planned
 
