@@ -422,7 +422,7 @@ Checked on 2026-11-20, except the RISC-V, Linux, LineageOS and GloDroid sources,
 - [Thundercomm C6490 Development Kit][thundercomm-c6490]: Android 12, and the price.
 - [Thundercomm RUBIK Pi 3][rubikpi3]: the board's documentation, with no Android version stated.
 - [Qualcomm: Android on Dragonwing][qc-android-dw]: Android listed for the QCS6490.
-- [Qualcomm kernel docs][qc-kernel]: Qualcomm Linux on Linux 6.18 for the RB3 Gen 2.
+- [Qualcomm kernel docs][qc-kernel]: Qualcomm Linux on Linux 6.18 for the RB3 Gen 2; ⚠ the page asked for a sign-in on 2026-12-23.
 - [Qualcomm: sign and flash the images][qc-sign]: ⚠ SecTools, with guides only for licensed users.
 - [Quectel SG560D][quectel-sg560d] and [CNX Software on the Fairphone 5][cnx-fp5]: the QCM6490 and QCS6490 chip family.
 - [LineageOS wiki data for the FP5][lineage-fp5] and [LineageOS build targets][lineage-targets]: the Fairphone 5 on LineageOS 24.0 and its kernel.
