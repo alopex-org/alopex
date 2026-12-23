@@ -11,7 +11,7 @@ The meeting also decided that the project builds a prototype first, then a produ
 **Status: research.**
 No hardware is designed, bought or ordered.
 This repository holds the research and the plan.
-Its decisions belong to the maintainers, whom the members chose at the founding meeting ([governance](https://github.com/alopex-org/.github/blob/main/GOVERNANCE.md#the-founding-meeting)).
+Its decisions belong to the maintainers: one the members chose at the founding meeting, and two appointed on 2026-11-26 ([governance](https://github.com/alopex-org/.github/blob/main/GOVERNANCE.md#maintainers)).
 
 Unfamiliar words are explained in two glossaries: [hardware, radios and rules](docs/GLOSSARY.md), and [GitHub and how we work](https://github.com/alopex-org/.github/blob/main/GLOSSARY.md).
 
