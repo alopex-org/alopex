@@ -2,7 +2,7 @@
 
 **Status: research.**
 A development board is a small computer board sold for trying out a chip.
-This page compares boards for the bench work in roadmap task [T2](ROADMAP.md#t2-development-board-bring-up), where the project first gets Android running on hardware, and proposes which to buy.
+This page compares boards for the bench work in roadmap task [T2](ROADMAP.md#t2-development-board-bring-up), where the project tries candidate boards on the bench, and proposes which to buy.
 The focus is on RISC-V boards: boards whose processor uses the open RISC-V design, which any chip maker may use.
 Arm boards, the kind almost all phones use, are covered for comparison, because their Android support is older and more complete.
 This expands the [Development board](FEASIBILITY.md#development-board) section of the feasibility study.

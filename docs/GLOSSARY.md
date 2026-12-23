@@ -73,9 +73,10 @@ Words about operating systems are explained in more depth in [FoxieOS's glossary
   The **mainline kernel** is Linux as its own developers release it, without a vendor's changes.
 - **GKI (Generic Kernel Image):** Google's shared Android kernel, with each vendor's drivers loaded as add-ons.
   Each GKI version gets updates until a fixed end date.
-- **Device tree:** the files that teach Android how to run on one particular device.
+- **Device tree:** in Linux, a file that tells the kernel which parts a board has and how they are connected.
+  In Android, also the set of files that teach it how to run on one particular device.
 - **Forward port:** moving a device's software onto a newer Android version.
-- **Distribution:** a ready-to-install version of an operating system, such as LineageOS or FoxieOS.
+- **Distribution:** a ready-to-install version of an operating system, such as Alpine Linux, or LineageOS for Android.
 - **AOSP:** the free, public part of Android that Google publishes.
 - **Developer release:** an early version for developers, not ready for everyday use.
 - **Alpine Linux, Buildroot:** a small Linux distribution built for security, and a tool that builds a small Linux system from source for one device.

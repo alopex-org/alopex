@@ -247,9 +247,10 @@ The longest chains of work, where each step waits for the one before:
 - T1 → C9 and C15 → T2, then T3 if decision D2 chooses a cellular device;
 - at the same time, T1 → D4 → T6;
 - if the maintainers want it, T1 → C13 and C14 → T7;
-- check C12 → D3, and D5 → D1 and D3.
+- check C12 → D3.
 
-They come together in D2, D3, D4, D6 and then D1.
+They come together in D2, D3 and D4, and then D1.
+Decisions D5 and D6, which D1 also needed, were taken on 2026-11-24.
 
 ## Not planned
 
